@@ -309,9 +309,15 @@ namespace rgw::dedup {
         f->dump_unsigned("non default storage class objs bytes",
                          this->non_default_storage_class_objs_bytes);
       }
-      else {
-        ceph_assert(this->default_storage_class_objs == this->ingress_obj);
-        ceph_assert(this->default_storage_class_objs_bytes == this->ingress_obj_bytes);
+      else {        
+        if (this->default_storage_class_objs != this->ingress_obj) {
+          f->dump_unsigned("Bad default storage class objs (should be identical to ingress_obj)",
+                           this->default_storage_class_objs);
+        }
+        if (this->default_storage_class_objs_bytes != this->ingress_obj_bytes) {
+          f->dump_unsigned("Bad default storage class objs bytes (should be identical to ingress_obj_bytes)",
+                           this->default_storage_class_objs_bytes);
+        }
       }
     }
 
