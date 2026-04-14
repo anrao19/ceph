@@ -51,7 +51,7 @@ class Redis(Task):
                 self.ctx.cluster.only(client).run(
                     args=[
                         'sudo',
-                        'redis-server',
+                        'valkey--server',
                         '--daemonize',
                         'yes'
                         ],
@@ -67,7 +67,7 @@ class Redis(Task):
                 self.ctx.cluster.only(client).run(
                     args=[
                         'sudo',
-                        'redis-cli',
+                        'valkey-cli',
                         'shutdown',
                         ],
                     )
@@ -78,6 +78,6 @@ class Redis(Task):
 
     def remove_redis_package(self, client):
         (remote,) = self.ctx.cluster.only(client).remotes.keys()
-        remove_package('redis', remote)
+        remove_package('valkey', remote)
 
 task = Redis
